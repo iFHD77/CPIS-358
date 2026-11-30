@@ -1,0 +1,14 @@
+﻿<div class="image-box small-image" onmouseover="highlightPicture()" onmouseout="restorePicture()">
+
+    <img id="eventImage" src="~/images/events.jpg"
+         alt="Student Events" width="160" height="120"
+         usemap="#eventsmap">
+
+    <span class="event-badge" id="badge">Student Events</span>
+
+    <map name="eventsmap">
+        <area shape="rect" coords="0,0,160,120"
+              href="@Url.Action("About", "Home", new { area = "" })" alt="About Us">
+    </map>
+
+</div>

@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Search Events";
+}
+
+<h4>Search for an Event</h4>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        <form asp-action="ShowSearchFormResult">
+
+            <div class="form-group">
+                <label for="SearchEvent" class="control-label">
+                    Event Name
+                </label>
+
+                <input id="SearchEvent" name="SearchEvent" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Search" class="btn btn-primary" />
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<partial name="_EventImage" />
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

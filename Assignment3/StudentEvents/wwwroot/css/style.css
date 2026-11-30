@@ -175,3 +175,16 @@ caption {
     padding: 8px;
     cursor: pointer;
 }
+
+.small-image {
+    width: 160px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.small-image {
+    width: 160px;
+    height: 120px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}

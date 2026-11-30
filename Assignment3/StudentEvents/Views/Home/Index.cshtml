@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<StudentEvents.Models.Event>
+@{
     ViewData["Title"] = "Home";
 }
 
@@ -59,7 +60,7 @@
     <h2>Upcoming Events</h2>
 
     <table>
-        <caption>Events this month</caption>
+        <caption>Available Events</caption>
 
         <thead>
             <tr>
@@ -70,25 +71,21 @@
         </thead>
 
         <tbody>
-            <tr onclick="showEventDetails('Coding Workshop', 'October 15', 'Computer Lab')"
-                onmouseover="highlightRow(this)"
-                onmouseout="restoreRow(this)">
+            @foreach (var item in Model)
+            {
+                <tr data-title="@item.Title"
+                    data-date="@item.Date.ToShortDateString()"
+                    data-location="@item.Location"
+                    onclick="showEventDetails(this.dataset.title, this.dataset.date, this.dataset.location)"
+                    onmouseover="highlightRow(this)"
+                    onmouseout="restoreRow(this)">
 
-                <td>Coding Workshop</td>
-                <td>October 15</td>
-                <td>Computer Lab</td>
+                    <td>@item.Title</td>
+                    <td>@item.Date.ToShortDateString()</td>
+                    <td>@item.Location</td>
 
-            </tr>
-
-            <tr onclick="showEventDetails('Sports Tournament', 'October 25', 'University Stadium')"
-                onmouseover="highlightRow(this)"
-                onmouseout="restoreRow(this)">
-
-                <td>Sports Tournament</td>
-                <td>October 25</td>
-                <td>University Stadium</td>
-
-            </tr>
+                </tr>
+            }
         </tbody>
 
     </table>
