@@ -26,7 +26,7 @@ public class EventsController : Controller
         return View();
     }
 
-    // POST: Events/ShowSearchFormResult
+    
     public async Task<IActionResult> ShowSearchFormResult(string SearchEvent)
     {
 
@@ -42,7 +42,7 @@ public class EventsController : Controller
             Problem("Entity set 'ApplicationDbContext.Event' is null.");
     }
 
-    // GET: EVENTS/Details/5
+    
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -60,16 +60,14 @@ public class EventsController : Controller
         return View(eventItem);
     }
 
-    // GET: EVENTS/Create
+    
     [Authorize]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: EVENTS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -84,7 +82,7 @@ public class EventsController : Controller
         return View(eventItem);
     }
 
-    // GET: EVENTS/Edit/5
+    
     [Authorize]
     public async Task<IActionResult> Edit(int? id)
     {
@@ -101,9 +99,7 @@ public class EventsController : Controller
         return View(eventItem);
     }
 
-    // POST: EVENTS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+   
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -137,7 +133,7 @@ public class EventsController : Controller
         return View(eventItem);
     }
 
-    // GET: EVENTS/Delete/5
+    
     [Authorize]
     public async Task<IActionResult> Delete(int? id)
     {
@@ -156,7 +152,7 @@ public class EventsController : Controller
         return View(eventItem);
     }
 
-    // POST: EVENTS/Delete/5
+    
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)

@@ -1,0 +1,121 @@
+@model IEnumerable<StudentEvents.Models.Event>
+@{
+    ViewData["Title"] = "User Account";
+    var cookies = Context.Request.Cookies;
+}
+
+<h1>Account Information</h1>
+
+<partial name="_EventImage" />
+
+<!-- Form processing: the data is sent to SavePreferences() in AccountController -->
+<section>
+
+    <h2>My Event Preferences</h2>
+
+    @if (ViewBag.formMessage != null)
+    {
+        <p class="text-danger">@ViewBag.formMessage</p>
+    }
+
+    <form asp-action="SavePreferences" method="post">
+
+        <div class="form-group">
+            <label for="Nickname" class="control-label">Nickname (optional)</label>
+            <input id="Nickname" name="Nickname" class="form-control" maxlength="20"
+                   value="@ViewBag.sessionNickname" />
+        </div>
+
+        <div class="form-group">
+            <label for="FavoriteCategory" class="control-label">Favorite Event Category</label>
+            <select id="FavoriteCategory" name="FavoriteCategory" class="form-control">
+                <option value="">-- Choose a category --</option>
+                @foreach (string category in ViewBag.categories)
+                {
+                    <option value="@category">@category</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Save Preferences" class="btn btn-primary" />
+        </div>
+
+    </form>
+
+</section>
+
+<!-- Events from the database that match the category saved in the cookie -->
+<section>
+
+    <h2>Events in Your Favorite Category</h2>
+
+    @if (ViewBag.favoriteCategory == null)
+    {
+        <p>You have not chosen a favorite category yet. Use the form above to choose one.</p>
+    }
+    else
+    {
+        <p>Your favorite category is <strong>@ViewBag.favoriteCategory</strong> (remembered by a cookie for 15 days).</p>
+
+        if (Model.Count() == 0)
+        {
+            <p>There are no events in this category yet.</p>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Title</td>
+                            <td>@item.Date.ToShortDateString()</td>
+                            <td>@item.Location</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
+
+</section>
+
+<!-- Cookies saved in the browser -->
+<section>
+
+    <h2>Cookie Values</h2>
+
+    <ul>
+        <li>Username : @cookies["userName"]</li>
+        <li>Browser : @cookies["browserName"]</li>
+        <li>Last Visit : @cookies["lastVisit"]</li>
+        <li>Favorite Category : @cookies["favoriteCategory"]</li>
+    </ul>
+
+</section>
+
+<!-- Session values saved on the server -->
+<section>
+
+    <h2>Session Values</h2>
+
+    <ul>
+        <li>Username : @ViewBag.sessionUserName</li>
+        <li>Username : @ViewBag.sessionUserName</li>
+        <li>Nickname : @ViewBag.sessionNickname</li>
+        <li>Favorite category : @ViewBag.sessionCategory</li>
+    </ul>
+
+    <p>Session values are deleted after 5 minutes without activity, but the favorite category cookie stays for 15 days.</p>
+
+</section>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Back to Home</a>

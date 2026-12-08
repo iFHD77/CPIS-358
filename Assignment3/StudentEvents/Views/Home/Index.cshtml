@@ -11,6 +11,40 @@
     Discover upcoming events, workshops, and activities for university students.
 </p>
 
+<!-- Welcome box: uses the session (name) and cookies (last visit, favorite category) -->
+<section>
+
+    <h2>Welcome, @(ViewBag.welcomeName)!</h2>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <p>You are logged in. You can add, edit and delete events from the <a asp-controller="Events" asp-action="Index">Events</a> page.</p>
+    }
+    else
+    {
+        <p>
+            <a asp-area="Identity" asp-page="/Account/Login">Log in</a> or
+            <a asp-area="Identity" asp-page="/Account/Register">Register</a>
+            to add and manage events.
+        </p>
+    }
+
+    @if (ViewBag.lastVisit != null)
+    {
+        <p>Your last visit was on @(ViewBag.lastVisit).</p>
+    }
+
+    @if (ViewBag.favoriteCategory != null)
+    {
+        <p>Your favorite category is <strong>@ViewBag.favoriteCategory</strong>. <a asp-controller="Account" asp-action="Index">See or change it</a></p>
+    }
+    else
+    {
+        <p>Choose your favorite event category on the <a asp-controller="Account" asp-action="Index">User Account</a> page.</p>
+    }
+
+</section>
+
 <section>
 
     <h2>About Student Events</h2>
